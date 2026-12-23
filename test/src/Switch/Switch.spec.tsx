@@ -70,5 +70,85 @@ describe('Switch', () => {
       expect(element).toBeDefined()
       expect(element.length).toEqual(0)
     })
+
+    it.each([1, 'a', {}])('should show content if %j', (when) => {
+      render(
+        <Switch fallback={<>fallback</>}>
+          <Match when={when}>
+            <>content</>
+          </Match>
+        </Switch>,
+      )
+
+      expect(screen.getByText('content')).toBeInTheDocument()
+      expect(screen.queryByText('fallback')).not.toBeInTheDocument()
+    })
+
+    it('should ignore empty children', () => {
+      render(
+        <Switch fallback={<>fallback</>}>
+          {false}
+          {null}
+          <Match when={true}>
+            <>content</>
+          </Match>
+        </Switch>,
+      )
+
+      expect(screen.getByText('content')).toBeInTheDocument()
+    })
+
+    it('should render fallback if there are no children', () => {
+      render(<Switch fallback={<>fallback</>} />)
+
+      expect(screen.getByText('fallback')).toBeInTheDocument()
+    })
+
+    it('should find matches in arrays next to other matches', () => {
+      render(
+        <Switch fallback={<>fallback</>}>
+          {['a', 'b'].map((item) => (
+            <Match key={item} when={item === 'b'}>
+              <>{item}</>
+            </Match>
+          ))}
+          <Match when={false}>
+            <>c</>
+          </Match>
+        </Switch>,
+      )
+
+      expect(screen.getByText('b')).toBeInTheDocument()
+      expect(screen.queryByText('fallback')).not.toBeInTheDocument()
+    })
+
+    it('should find matches in fragments', () => {
+      render(
+        <Switch fallback={<>fallback</>}>
+          <>
+            <Match when={false}>
+              <>a</>
+            </Match>
+            <Match when={true}>
+              <>b</>
+            </Match>
+          </>
+        </Switch>,
+      )
+
+      expect(screen.getByText('b')).toBeInTheDocument()
+      expect(screen.queryByText('fallback')).not.toBeInTheDocument()
+    })
+
+    it('should render fallback if a fragment has no matches', () => {
+      render(
+        <Switch fallback={<>fallback</>}>
+          <>ignored text</>
+        </Switch>,
+      )
+
+      expect(screen.getByText('fallback')).toBeInTheDocument()
+      expect(screen.queryByText('ignored text')).not.toBeInTheDocument()
+    })
   })
 })

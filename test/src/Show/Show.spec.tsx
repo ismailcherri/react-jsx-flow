@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { Show } from 'react-jsx-flow'
 import { ShowComponent } from './ShowTestComponents'
 
 describe('Show', () => {
@@ -41,5 +42,30 @@ describe('Show', () => {
       expect(element).toBeDefined()
       expect(element.length).toEqual(0)
     })
+
+    it.each([1, 'a', {}, []])('should render the content if %j', (when) => {
+      render(
+        <Show when={when} fallback={<>fallback</>}>
+          <>content</>
+        </Show>,
+      )
+
+      expect(screen.getByText('content')).toBeInTheDocument()
+      expect(screen.queryByText('fallback')).not.toBeInTheDocument()
+    })
+
+    it.each([0, '', NaN, null, undefined])(
+      'should render the fallback if %j',
+      (when) => {
+        render(
+          <Show when={when} fallback={<>fallback</>}>
+            <>content</>
+          </Show>,
+        )
+
+        expect(screen.getByText('fallback')).toBeInTheDocument()
+        expect(screen.queryByText('content')).not.toBeInTheDocument()
+      },
+    )
   })
 })

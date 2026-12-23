@@ -83,21 +83,24 @@ const Component = () => {
 
 #### `<ForMemo>`
 
-Same as `For`, however, in order to benefit from memoization, you need to use `useCallback` so that the mapping function is not recreated each time with every re-render.
+Same as `For`, however, in order to benefit from memoization, you need to use `useCallback` so that the mapping function is not recreated each time with every re-render. The array and the `fallback` must be stable too: define them outside the component, or wrap them in `useMemo`.
 
 ```jsx
 import { useCallback } from 'react'
 import { ForMemo } from 'react-jsx-flow'
 
+// Defined outside the component, so they are the same on every render
+const array = ['a', 'b', 'c']
+const fallback = <>Loading...</>
+
 const Component = () => {
-  const array = ['a', 'b', 'c']
   const mappingFunction = useCallback(
     (item, index) => <div key={index}>{item}</div>,
     []
   )
 
   return (
-    <ForMemo each={array} fallback={<>Loading...</>}>
+    <ForMemo each={array} fallback={fallback}>
       {mappingFunction}
     </ForMemo>
   )
@@ -133,14 +136,17 @@ const Component = () => {
 
 #### `<ForIfMemo>`
 
-Same as `ForIf`, however, in order to benefit from memoization, you need to use `useCallback` so that the mapping function and the filter function are not recreated each time with every re-render.
+Same as `ForIf`, however, in order to benefit from memoization, you need to use `useCallback` so that the mapping function and the filter function are not recreated each time with every re-render. The array and the `fallback` must be stable too: define them outside the component, or wrap them in `useMemo`.
 
 ```jsx
 import { useCallback } from 'react'
 import { ForIfMemo } from 'react-jsx-flow'
 
+// Defined outside the component, so they are the same on every render
+const array = ['a', 'b', 'c']
+const fallback = <>Loading...</>
+
 const Component = () => {
-  const array = ['a', 'b', 'c']
   const filterFunction = useCallback((item) => item !== 'a', [])
   const mappingFunction = useCallback(
     (item, index) => <div key={index}>{item}</div>,
@@ -148,7 +154,7 @@ const Component = () => {
   )
 
   return (
-    <ForIfMemo each={array} when={filterFunction} fallback={<>Loading...</>}>
+    <ForIfMemo each={array} when={filterFunction} fallback={fallback}>
       {mappingFunction}
     </ForIfMemo>
   )
@@ -157,7 +163,7 @@ const Component = () => {
 
 ### `<Show>`
 
-It accepts a condition which when true it will show the provided JSX. An optional `fallback` when the condition is false.
+It shows the provided JSX when the condition is truthy, and the optional `fallback` when it is falsy (`false`, `null`, `undefined`, `0`, `NaN` or an empty string).
 
 ```jsx
 import { Show } from 'react-jsx-flow'
@@ -175,7 +181,7 @@ const Component = () => {
 
 ### `<Hide>`
 
-It accepts a condition which when true it will hide the provided JSX. An optional `fallback` when the condition is false.
+It is the opposite of `Show`: it hides the provided JSX when the condition is truthy, and shows the optional `fallback` instead.
 
 ```jsx
 import { Hide } from 'react-jsx-flow'

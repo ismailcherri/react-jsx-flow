@@ -9,11 +9,7 @@ function Show<T>({
   fallback?: JSX.Element
   children: JSX.Element
 }>): JSX.Element | null {
-  if (when !== undefined && when !== null && when === true) {
-    return children
-  }
-
-  return fallback ?? null
+  return when ? children : (fallback ?? null)
 }
 
 export { Show }

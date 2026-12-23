@@ -12,11 +12,9 @@ function ForIf<T, U extends JSX.Element>({
   fallback?: JSX.Element
   children: (item: T, index?: Key) => U
 }>): JSX.Element | null {
-  return (
-    <For each={each?.filter(when)} fallback={fallback}>
-      {children}
-    </For>
-  )
+  // Not JSX: the library must not depend on react/jsx-runtime, which React 17
+  // does not expose to ES modules.
+  return For({ each: each?.filter(when), fallback, children })
 }
 
 export { ForIf }

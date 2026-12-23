@@ -1,42 +1,35 @@
+import { Children, Fragment, createElement } from 'react'
 import type { JSX, ReactElement } from 'react'
+import { flattenChildren } from '../Shared/flattenChildren'
 import { Show } from '../Show/Show'
+
+type SwitchChildren =
+  ReactElement | boolean | null | undefined | readonly SwitchChildren[]
 
 function Switch({
   fallback,
   children,
 }: Readonly<{
   fallback?: JSX.Element
-  children: ReactElement<MatchProps> | Array<ReactElement<MatchProps>>
+  children?: SwitchChildren
 }>): JSX.Element | null {
-  const showFallback = (): boolean => {
-    if (!Array.isArray(children)) {
-      return (
-        children.props.when === undefined ||
-        children.props.when === null ||
-        !children.props.when
-      )
-    }
-    return children.every(
-      (child) =>
-        child.props.when === undefined ||
-        child.props.when === null ||
-        !child.props.when,
-    )
-  }
+  const hasMatch = flattenChildren(children).some(
+    (child) => (child.props as Partial<MatchProps>).when,
+  )
 
-  if (showFallback()) {
+  if (!hasMatch) {
     return fallback ?? null
   }
 
-  return <>{children}</>
+  return createElement(Fragment, null, Children.toArray(children))
 }
 
 interface MatchProps {
-  when: boolean | undefined | null
+  when: unknown
   children: JSX.Element
 }
 function Match({ when, children }: Readonly<MatchProps>): JSX.Element | null {
-  return <Show when={when}>{children}</Show>
+  return Show({ when, children })
 }
 
 export { Switch, Match }
