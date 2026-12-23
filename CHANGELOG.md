@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 Starting from version `0.4.0`, releases are managed automatically by [release-please](https://github.com/googleapis/release-please) based on [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [0.11.1](https://github.com/ismailcherri/react-jsx-flow/compare/v0.11.0...v0.11.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies and clear security advisories ([#42](https://github.com/ismailcherri/react-jsx-flow/issues/42)) ([bbf0bbf](https://github.com/ismailcherri/react-jsx-flow/commit/bbf0bbf94fa4540a64ce23f434c86aad16b0ae0a))
+
 ## [0.11.0](https://github.com/ismailcherri/react-jsx-flow/compare/v0.10.0...v0.11.0) (2026-08-29)
 
 
