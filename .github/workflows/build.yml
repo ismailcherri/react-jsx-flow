@@ -89,6 +89,39 @@ jobs:
       - name: Build
         run: yarn build
 
+  compat:
+    needs: [lint, format, tsc, vitest]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ["17", "18", "19"]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Setup Node
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: "22.x"
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Build
+        run: yarn build
+      - name: Check the package with React ${{ matrix.react }}
+        env:
+          REACT: ${{ matrix.react }}
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/consumer"
+          cp test/compat/* "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          npm init -y
+          npm pkg set type=commonjs
+          npm install "react@$REACT" "react-dom@$REACT" @types/react@19 typescript@6 "$RUNNER_TEMP"/react-jsx-flow-*.tgz
+          node smoke.mjs
+          npx tsc --noEmit --strict --module node16 consumer.cts
+
   sonarqube:
     needs: [build, vitest]
     runs-on: ubuntu-latest

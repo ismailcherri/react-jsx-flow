@@ -1,5 +1,4 @@
 import type { JSX } from 'react'
-import { Show } from '../Show/Show'
 
 function Hide<T>({
   when,
@@ -10,14 +9,7 @@ function Hide<T>({
   fallback?: JSX.Element
   children: JSX.Element
 }>): JSX.Element | null {
-  return (
-    <Show
-      when={when === false || when === undefined || when === null}
-      fallback={fallback}
-    >
-      {children}
-    </Show>
-  )
+  return when ? (fallback ?? null) : children
 }
 
 export { Hide }
