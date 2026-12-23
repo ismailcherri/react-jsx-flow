@@ -99,5 +99,11 @@ describe('Show', () => {
       expect(screen.getByText('fallback')).toBeInTheDocument()
       expect(children).not.toHaveBeenCalled()
     })
+
+    it('should render nothing if there is no content to show', () => {
+      const { container } = render(<Show when={true} fallback="fallback" />)
+
+      expect(container).toBeEmptyDOMElement()
+    })
   })
 })
