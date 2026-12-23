@@ -161,5 +161,17 @@ describe('Switch', () => {
       expect(screen.getByText('fallback')).toBeInTheDocument()
       expect(screen.queryByText('ignored text')).not.toBeInTheDocument()
     })
+
+    it('should pass the value of the first match to function children', () => {
+      const user = { name: 'John' } as { name: string } | null
+      render(
+        <Switch fallback="fallback">
+          <Match when={false}>text</Match>
+          <Match when={user}>{(value) => value.name}</Match>
+        </Switch>,
+      )
+
+      expect(screen.getByText('John')).toBeInTheDocument()
+    })
   })
 })

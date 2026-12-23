@@ -134,6 +134,17 @@ const Component = () => {
 }
 ```
 
+The mapping function also receives the index of the item in the original array, as a third argument:
+
+```jsx
+<ForIf each={['a', 'b', 'c']} when={(item) => item !== 'a'}>
+  {(item, index, originalIndex) => (
+    // index is 0 for 'b', originalIndex is 1
+    <div key={originalIndex}>{item}</div>
+  )}
+</ForIf>
+```
+
 #### `<ForIfMemo>`
 
 Same as `ForIf`, however, in order to benefit from memoization, you need to use `useCallback` so that the mapping function and the filter function are not recreated each time with every re-render. The array and the `fallback` must be stable too: define them outside the component, or wrap them in `useMemo`.
@@ -179,6 +190,14 @@ const Component = () => {
 }
 ```
 
+The content can also be a function. It is only called when the condition is truthy, and receives its value, which TypeScript knows is not null:
+
+```jsx
+<Show when={user} fallback={<>Loading...</>}>
+  {(user) => <div>{user.name}</div>}
+</Show>
+```
+
 ### `<Hide>`
 
 It is the opposite of `Show`: it hides the provided JSX when the condition is truthy, and shows the optional `fallback` instead.
@@ -215,3 +234,5 @@ const Component = () => {
   )
 }
 ```
+
+Like `Show`, `Match` accepts a function that receives the value of its condition.

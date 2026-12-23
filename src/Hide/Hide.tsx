@@ -1,4 +1,4 @@
-import type { JSX } from 'react'
+import type { JSX, ReactNode } from 'react'
 
 function Hide<T>({
   when,
@@ -6,10 +6,10 @@ function Hide<T>({
   children,
 }: Readonly<{
   when: T | boolean | null | undefined
-  fallback?: JSX.Element
-  children: JSX.Element
+  fallback?: ReactNode
+  children?: ReactNode
 }>): JSX.Element | null {
-  return when ? (fallback ?? null) : children
+  return ((when ? fallback : children) ?? null) as JSX.Element | null
 }
 
 export { Hide }
