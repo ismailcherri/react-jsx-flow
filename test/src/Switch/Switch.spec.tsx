@@ -13,13 +13,24 @@ describe('Switch', () => {
       expect(elements.length).toEqual(1)
     })
 
-    it('should show multiple content if true', () => {
-      render(<SwitchComponent whens={[true, true, false]} />)
+    it('should only show the first match if several are true', () => {
+      render(
+        <Switch fallback={<>fallback</>}>
+          <Match when={false}>
+            <>a</>
+          </Match>
+          <Match when={true}>
+            <>b</>
+          </Match>
+          <Match when={true}>
+            <>c</>
+          </Match>
+        </Switch>,
+      )
 
-      const elements = screen.getAllByTestId('element')
-
-      expect(elements).toBeDefined()
-      expect(elements.length).toEqual(2)
+      expect(screen.getByText('b')).toBeInTheDocument()
+      expect(screen.queryByText('c')).not.toBeInTheDocument()
+      expect(screen.queryByText('fallback')).not.toBeInTheDocument()
     })
 
     it('should hide content if false', () => {
