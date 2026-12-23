@@ -199,7 +199,7 @@ const Component = () => {
 
 ### `<Switch>/<Match>`
 
-They are used together to show or hide matches based on certain condition. When all conditions are false, a fallback provided in `Switch` can be used.
+They are used together to pick one of several contents. `Switch` renders the first `Match` whose condition is truthy and ignores the others. When no condition is truthy, a fallback provided in `Switch` can be used.
 
 ```jsx
 import { Switch, Match } from 'react-jsx-flow'

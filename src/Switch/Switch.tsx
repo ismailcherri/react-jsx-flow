@@ -1,4 +1,3 @@
-import { Children, Fragment, createElement } from 'react'
 import type { JSX, ReactElement } from 'react'
 import { flattenChildren } from '../Shared/flattenChildren'
 import { Show } from '../Show/Show'
@@ -13,15 +12,11 @@ function Switch({
   fallback?: JSX.Element
   children?: SwitchChildren
 }>): JSX.Element | null {
-  const hasMatch = flattenChildren(children).some(
+  const match = flattenChildren(children).find(
     (child) => (child.props as Partial<MatchProps>).when,
   )
 
-  if (!hasMatch) {
-    return fallback ?? null
-  }
-
-  return createElement(Fragment, null, Children.toArray(children))
+  return match ?? fallback ?? null
 }
 
 interface MatchProps {
