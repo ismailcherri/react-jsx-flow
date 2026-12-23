@@ -5,12 +5,12 @@
 [![size](https://img.shields.io/bundlephobia/minzip/react-jsx-flow)](https://bundlephobia.com/result?p=react-jsx-flow)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ismailcherri_react-jsx-flow&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ismailcherri_react-jsx-flow)
 
-A collection of React JSX flow control components. Highly insipred by [SolidJS flow components](https://github.com/solidjs/solid/blob/main/packages/solid/src/render/flow.ts)
+A collection of React JSX flow control components. Highly inspired by [SolidJS flow components](https://github.com/solidjs/solid/blob/main/packages/solid/src/render/flow.ts)
 
 ## Introduction
 
-This package provide some controllers which makes JSX flow control easier and more declarative. Memoization support is provided out of the box when possible, and, fallback is used when provided.
-They include `<For>`, `<ForIf>`, `<Show>`, `Hide` and `<Switch>`/`<Match>`
+This package provides some components which make JSX flow control easier and more declarative. Memoization support is provided out of the box when possible, and, fallback is used when provided.
+They include `<For>`, `<ForIf>`, `<Show>`, `<Hide>` and `<Switch>`/`<Match>`
 
 ## Install
 
@@ -114,7 +114,7 @@ They are basically the same components except that `ForIfMemo` supports memoizat
 
 #### `<ForIf>`
 
-It accepts an array which will be mapped according to the provided mapping function. A filter function should also provided.
+It accepts an array which will be mapped according to the provided mapping function. A filter function should also be provided.
 An optional `fallback` when the array is empty, null or undefined.
 
 ```jsx
@@ -183,7 +183,7 @@ const Component = () => {
   const shouldShow = true
 
   return (
-    <Show when={shouldShow} fallback={<>Loadding...</>}>
+    <Show when={shouldShow} fallback={<>Loading...</>}>
       <div>Desired Content</div>
     </Show>
   )
@@ -209,7 +209,7 @@ const Component = () => {
   const shouldHide = true
 
   return (
-    <Hide when={shouldHide} fallback={<>Loadding...</>}>
+    <Hide when={shouldHide} fallback={<>Loading...</>}>
       <div>Desired Content</div>
     </Hide>
   )

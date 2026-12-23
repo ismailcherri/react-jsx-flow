@@ -18,6 +18,7 @@ export default defineConfig({
       reportsDirectory: 'coverage',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['test/**', 'dist/**', '**/*.config.*'],
+      thresholds: { 100: true },
     },
     reporters: ['default', 'vitest-sonar-reporter'],
     outputFile: {
