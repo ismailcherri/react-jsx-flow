@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows [Kee
 
 Starting from version `0.4.0`, releases are managed automatically by [release-please](https://github.com/googleapis/release-please) based on [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [0.12.0](https://github.com/ismailcherri/react-jsx-flow/compare/v0.11.1...v0.12.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* Switch renders only the first Match whose `when` is truthy. It used to render all of them.
+* Show and Match render their content for any truthy `when`, not only `true`. Hide renders its content for any falsy `when`, including `0`, `NaN` and an empty string.
+
+### Features
+
+* accept any content, function children and a numeric index ([#45](https://github.com/ismailcherri/react-jsx-flow/issues/45)) ([7313e5e](https://github.com/ismailcherri/react-jsx-flow/commit/7313e5e78db664bf4978a1091f5a448639c01e7a))
+* render only the first truthy Match in Switch ([#44](https://github.com/ismailcherri/react-jsx-flow/issues/44)) ([0261939](https://github.com/ismailcherri/react-jsx-flow/commit/026193978e70eac30566bb22fbb34599e1d90e02))
+
+
+### Bug Fixes
+
+* treat every truthy condition alike and fix Switch, types and React 17 ([#43](https://github.com/ismailcherri/react-jsx-flow/issues/43)) ([cdcedc9](https://github.com/ismailcherri/react-jsx-flow/commit/cdcedc943c2d5e52ea8be8fa3848983c5f0f67eb))
+
 ## [0.11.1](https://github.com/ismailcherri/react-jsx-flow/compare/v0.11.0...v0.11.1) (2026-12-23)
 
 
