@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { For } from 'react-jsx-flow'
 import {
   ForComponent,
   ForObjectComponent,
@@ -35,6 +36,16 @@ describe('For and ForMemo', () => {
       expect(first).toBeDefined()
       expect(elements).toBeDefined()
       expect(elements.length).toEqual(3)
+    })
+
+    it('should pass a numeric index and accept text or null', () => {
+      const { container } = render(
+        <For each={array}>
+          {(item, index) => (item === 'b' ? null : `${index + 1}${item} `)}
+        </For>,
+      )
+
+      expect(container).toHaveTextContent('1a 3c')
     })
 
     it('should render nothing if no fallback is defined', () => {

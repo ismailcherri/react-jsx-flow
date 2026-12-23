@@ -1,42 +1,34 @@
-import type { JSX, ReactElement } from 'react'
+import type { JSX, ReactElement, ReactNode } from 'react'
+import { flattenChildren } from '../Shared/flattenChildren'
+import type { Truthy } from '../Shared/types'
 import { Show } from '../Show/Show'
+
+type SwitchChildren =
+  ReactElement | boolean | null | undefined | readonly SwitchChildren[]
 
 function Switch({
   fallback,
   children,
 }: Readonly<{
-  fallback?: JSX.Element
-  children: ReactElement<MatchProps> | Array<ReactElement<MatchProps>>
+  fallback?: ReactNode
+  children?: SwitchChildren
 }>): JSX.Element | null {
-  const showFallback = (): boolean => {
-    if (!Array.isArray(children)) {
-      return (
-        children.props.when === undefined ||
-        children.props.when === null ||
-        !children.props.when
-      )
-    }
-    return children.every(
-      (child) =>
-        child.props.when === undefined ||
-        child.props.when === null ||
-        !child.props.when,
-    )
-  }
+  const match = flattenChildren(children).find(
+    (child) => (child.props as Partial<MatchProps<unknown>>).when,
+  )
 
-  if (showFallback()) {
-    return fallback ?? null
-  }
-
-  return <>{children}</>
+  return (match ?? fallback ?? null) as JSX.Element | null
 }
 
-interface MatchProps {
-  when: boolean | undefined | null
-  children: JSX.Element
+interface MatchProps<T> {
+  when: T | false | null | undefined
+  children?: ReactNode | ((value: Truthy<T>) => ReactNode)
 }
-function Match({ when, children }: Readonly<MatchProps>): JSX.Element | null {
-  return <Show when={when}>{children}</Show>
+function Match<T>({
+  when,
+  children,
+}: Readonly<MatchProps<T>>): JSX.Element | null {
+  return Show({ when, children })
 }
 
 export { Switch, Match }

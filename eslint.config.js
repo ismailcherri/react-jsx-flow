@@ -29,7 +29,7 @@ export default tseslint.config(
       },
     },
     settings: {
-      react: { version: '19.2.7' },
+      react: { version: '19.3.1' },
     },
     rules: {
       ...react.configs.recommended.rules,
