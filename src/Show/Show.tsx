@@ -10,11 +10,12 @@ function Show<T>({
   fallback?: ReactNode
   children?: ReactNode | ((value: Truthy<T>) => ReactNode)
 }>): JSX.Element | null {
-  const content = when
-    ? typeof children === 'function'
-      ? children(when as Truthy<T>)
-      : children
-    : fallback
+  if (!when) {
+    return (fallback ?? null) as JSX.Element | null
+  }
+
+  const content =
+    typeof children === 'function' ? children(when as Truthy<T>) : children
 
   return (content ?? null) as JSX.Element | null
 }
