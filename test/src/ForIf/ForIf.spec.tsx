@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { ForIf } from 'react-jsx-flow'
 import {
   ForIfComponent,
   ForIfObjectComponent,
@@ -56,6 +57,16 @@ describe('ForIf and ForIfMemo', () => {
       expect(first).toBeDefined()
       expect(elements).toBeDefined()
       expect(elements.length).toEqual(2)
+    })
+
+    it('should pass the filtered and the original index', () => {
+      const { container } = render(
+        <ForIf each={array} when={(item) => item !== 'a'}>
+          {(item, index, originalIndex) => `${item}${index}${originalIndex} `}
+        </ForIf>,
+      )
+
+      expect(container).toHaveTextContent('b01 c12')
     })
 
     it('should render nothing if no fallback is defined', () => {

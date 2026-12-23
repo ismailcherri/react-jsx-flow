@@ -1,5 +1,6 @@
-import type { JSX, ReactElement } from 'react'
+import type { JSX, ReactElement, ReactNode } from 'react'
 import { flattenChildren } from '../Shared/flattenChildren'
+import type { Truthy } from '../Shared/types'
 import { Show } from '../Show/Show'
 
 type SwitchChildren =
@@ -9,21 +10,24 @@ function Switch({
   fallback,
   children,
 }: Readonly<{
-  fallback?: JSX.Element
+  fallback?: ReactNode
   children?: SwitchChildren
 }>): JSX.Element | null {
   const match = flattenChildren(children).find(
-    (child) => (child.props as Partial<MatchProps>).when,
+    (child) => (child.props as Partial<MatchProps<unknown>>).when,
   )
 
-  return match ?? fallback ?? null
+  return (match ?? fallback ?? null) as JSX.Element | null
 }
 
-interface MatchProps {
-  when: unknown
-  children: JSX.Element
+interface MatchProps<T> {
+  when: T | false | null | undefined
+  children?: ReactNode | ((value: Truthy<T>) => ReactNode)
 }
-function Match({ when, children }: Readonly<MatchProps>): JSX.Element | null {
+function Match<T>({
+  when,
+  children,
+}: Readonly<MatchProps<T>>): JSX.Element | null {
   return Show({ when, children })
 }
 

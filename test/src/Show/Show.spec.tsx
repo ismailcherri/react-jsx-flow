@@ -67,5 +67,37 @@ describe('Show', () => {
         expect(screen.queryByText('content')).not.toBeInTheDocument()
       },
     )
+
+    it('should accept text and several children', () => {
+      render(
+        <Show when={true} fallback="fallback">
+          text
+          <i>element</i>
+        </Show>,
+      )
+
+      expect(screen.getByText('text')).toBeInTheDocument()
+      expect(screen.getByText('element')).toBeInTheDocument()
+    })
+
+    it('should pass the non-null value to function children', () => {
+      const user = { name: 'John' } as { name: string } | null
+      render(<Show when={user}>{(value) => <p>{value.name}</p>}</Show>)
+
+      expect(screen.getByText('John')).toBeInTheDocument()
+    })
+
+    it('should not call function children if the condition is falsy', () => {
+      const user = null as { name: string } | null
+      const children = vi.fn((value: { name: string }) => value.name)
+      render(
+        <Show when={user} fallback="fallback">
+          {children}
+        </Show>,
+      )
+
+      expect(screen.getByText('fallback')).toBeInTheDocument()
+      expect(children).not.toHaveBeenCalled()
+    })
   })
 })

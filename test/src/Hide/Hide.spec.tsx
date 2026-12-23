@@ -65,5 +65,21 @@ describe('Hide', () => {
         expect(screen.queryByText('fallback')).not.toBeInTheDocument()
       },
     )
+
+    it('should accept text as children and fallback', () => {
+      const { rerender } = render(
+        <Hide when={false} fallback="fallback">
+          text
+        </Hide>,
+      )
+      expect(screen.getByText('text')).toBeInTheDocument()
+
+      rerender(
+        <Hide when={true} fallback="fallback">
+          text
+        </Hide>,
+      )
+      expect(screen.getByText('fallback')).toBeInTheDocument()
+    })
   })
 })
